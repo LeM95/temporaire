@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RénovLink — Inscription</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --accent:#d4521a;--accent2:#f0793a;
+    --green:#1a6b4a;--green2:#e8f2ec;
+    --blue:#2563eb;--blue2:#eff6ff;
+    --ink:#0f1113;--ink2:#3a3d42;--ink3:#7a7f87;
+    --cream:#f7f5f0;--cream2:#ede9e0;
+    --red:#dc2626;--red2:#fef2f2;
+    --white:#ffffff;
+  }
+  html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+
+  /* ── LAYOUT ── */
+  .page{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+
+  /* ── LEFT PANEL ── */
+  .left{background:var(--ink);padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+  .logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:white}
+  .logo span{color:var(--accent)}
+  .left-content{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+  .left-title{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:white;line-height:1.1;margin-bottom:16px;letter-spacing:-.02em}
+  .left-title em{font-style:normal;color:var(--accent2)}
+  .left-sub{font-size:15px;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:40px;font-weight:300}
+  .proof-items{display:flex;flex-direction:column;gap:14px}
+  .proof-item{display:flex;align-items:center;gap:12px}
+  .proof-check{width:22px;height:22px;border-radius:50%;background:rgba(212,82,26,.2);border:1px solid rgba(212,82,26,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .proof-text{font-size:13px;color:rgba(255,255,255,.7)}
+  .left-foot{font-size:12px;color:rgba(255,255,255,.25)}
+
+  /* ── RIGHT PANEL ── */
+  .right{padding:48px;display:flex;flex-direction:column;justify-content:center;background:var(--cream);overflow-y:auto}
+  .form-wrap{max-width:440px;width:100%;margin:0 auto}
+
+  /* ── STEP INDICATOR ── */
+  .step-indicator{display:flex;align-items:center;gap:8px;margin-bottom:32px}
+  .step-dot{width:8px;height:8px;border-radius:50%;background:var(--cream2);transition:all .3s}
+  .step-dot.active{background:var(--accent);width:24px;border-radius:4px}
+  .step-dot.done{background:var(--green)}
+  .step-label{font-size:12px;color:var(--ink3);margin-left:4px}
+
+  /* ── TYPOGRAPHY ── */
+  .form-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--ink);margin-bottom:6px;letter-spacing:-.02em}
+  .form-sub{font-size:14px;color:var(--ink3);margin-bottom:28px;font-weight:300}
+
+  /* ── PROFILE TYPE CARDS ── */
+  .type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+  .type-card{border:1.5px solid var(--cream2);border-radius:12px;padding:16px 12px;cursor:pointer;text-align:center;background:white;transition:all .2s}
+  .type-card:hover{border-color:var(--ink2)}
+  .type-card.selected{border-color:var(--accent);background:#fff8f6}
+  .type-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+  .type-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .type-desc{font-size:11px;color:var(--ink3);line-height:1.4}
+
+  /* ── FORM FIELDS ── */
+  .field-group{margin-bottom:16px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  label{display:block;font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:5px;letter-spacing:.02em}
+  .req{color:var(--accent)}
+  input,select{width:100%;padding:10px 13px;border:1.5px solid var(--cream2);border-radius:9px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--ink);background:white;outline:none;transition:border-color .2s}
+  input:focus,select:focus{border-color:var(--accent)}
+  input.err{border-color:var(--red);background:var(--red2)}
+  .err-msg{font-size:11px;color:var(--red);margin-top:4px;display:none}
+  .err-msg.show{display:block}
+
+  /* ── PASSWORD ── */
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-right:40px}
+  .pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--ink3);background:none;border:none;padding:0;display:flex}
+  .strength-bar{height:3px;border-radius:2px;margin-top:6px;background:var(--cream2);overflow:hidden}
+  .strength-fill{height:100%;border-radius:2px;transition:width .3s,background .3s;width:0%}
+  .strength-label{font-size:10px;color:var(--ink3);margin-top:3px}
+
+  /* ── CHECKBOXES ── */
+  .checkbox-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+  .checkbox-row input[type=checkbox]{width:16px;height:16px;margin-top:1px;flex-shrink:0;accent-color:var(--accent);cursor:pointer}
+  .checkbox-row label{font-size:12px;color:var(--ink2);margin:0;font-weight:400}
+  .checkbox-row a{color:var(--accent);text-decoration:none}
+
+  /* ── BUTTONS ── */
+  .btn-submit{width:100%;padding:13px;background:var(--accent);color:white;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-bottom:16px}
+  .btn-submit:hover{background:var(--accent2);transform:translateY(-1px)}
+  .btn-back{width:100%;padding:11px;background:transparent;color:var(--ink2);border:1.5px solid var(--cream2);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;margin-bottom:16px}
+  .btn-back:hover{border-color:var(--ink2);color:var(--ink)}
+
+  /* ── DIVIDER ── */
+  .divider{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--cream2)}
+  .divider span{font-size:12px;color:var(--ink3)}
+
+  /* ── SOCIAL BUTTON ── */
+  .social-btn{width:100%;padding:10px;border:1.5px solid var(--cream2);border-radius:9px;background:white;font-size:13px;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:border-color .2s;font-family:'DM Sans',sans-serif;margin-bottom:10px}
+  .social-btn:hover{border-color:var(--ink2)}
+
+  /* ── LOGIN LINK ── */
+  .login-link{text-align:center;font-size:13px;color:var(--ink3)}
+  .login-link a{color:var(--accent);text-decoration:none;font-weight:500}
+
+  /* ── SUCCESS SCREEN ── */
+  .success-screen{text-align:center;padding:24px 0}
+  .success-icon{width:64px;height:64px;border-radius:50%;background:var(--green2);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+  .success-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--ink);margin-bottom:8px}
+  .success-sub{font-size:14px;color:var(--ink3);line-height:1.6;margin-bottom:28px;font-weight:300}
+  .next-steps{background:white;border:1px solid var(--cream2);border-radius:12px;padding:16px;text-align:left;margin-bottom:24px}
+  .ns-title{font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+  .ns-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--cream2);font-size:13px;color:var(--ink2)}
+  .ns-item:last-child{border-bottom:none}
+  .ns-num{width:20px;height:20px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--ink3);flex-shrink:0}
+
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════════════════════════════
+       LEFT — Branding panel
+  ═══════════════════════════════════════ -->
+  <div class="left">
+    <div class="logo">Rénov<span>Link</span></div>
+
+    <div class="left-content">
+      <div class="left-title">
+        Rejoignez la<br>
+        plateforme des <em>travaux</em><br>
+        de confiance
+      </div>
+      <div class="left-sub">
+        Particuliers, entreprises et artisans — tout le monde y trouve son compte.
+      </div>
+      <div class="proof-items">
+        <div class="proof-item">
+          <div class="proof-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M2 5l2 2 4-4" stroke="#d4521a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="proof-text">Inscription gratuite, sans engagement</span>
+        </div>
+        <div class="proof-item">
+          <div class="proof-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M2 5l2 2 4-4" stroke="#d4521a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="proof-text">Paiements sécurisés et contacts protégés</span>
+        </div>
+        <div class="proof-item">
+          <div class="proof-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M2 5l2 2 4-4" stroke="#d4521a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="proof-text">Artisans vérifiés et assurés</span>
+        </div>
+        <div class="proof-item">
+          <div class="proof-check">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M2 5l2 2 4-4" stroke="#d4521a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="proof-text">Devis reçus en moins de 24h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-foot">© 2025 RénovLink · Tous droits réservés</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       RIGHT — Form panel
+  ═══════════════════════════════════════ -->
+  <div class="right">
+    <div class="form-wrap">
+
+      <!-- Step dots -->
+      <div class="step-indicator">
+        <div class="step-dot active" id="sd0"></div>
+        <div class="step-dot" id="sd1"></div>
+        <div class="step-dot" id="sd2"></div>
+        <span class="step-label" id="step-lbl">Étape 1 sur 3</span>
+      </div>
+
+      <!-- ── STEP 1 : Choix du profil ── -->
+      <div id="step1">
+        <div class="form-title">Créer un compte</div>
+        <div class="form-sub">Quel est votre profil ?</div>
+
+        <div class="type-grid">
+          <!-- Particulier -->
+          <div class="type-card" id="tc-particulier" onclick="selectType('particulier')">
+            <div class="type-icon" style="background:#fff0eb">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <circle cx="11" cy="7" r="4" stroke="#d4521a" stroke-width="1.5"/>
+                <path d="M3 19c0-4 3.6-6 8-6s8 2 8 6" stroke="#d4521a" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="type-name">Particulier</div>
+            <div class="type-desc">Je cherche un artisan pour mes travaux</div>
+          </div>
+
+          <!-- Entreprise -->
+          <div class="type-card" id="tc-entreprise" onclick="selectType('entreprise')">
+            <div class="type-icon" style="background:#eff6ff">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <rect x="3" y="7" width="16" height="12" rx="2" stroke="#2563eb" stroke-width="1.5"/>
+                <path d="M7 7V5a4 4 0 018 0v2" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="type-name">Entreprise</div>
+            <div class="type-desc">Gérez vos chantiers et récupérez la TVA</div>
+          </div>
+
+          <!-- Artisan -->
+          <div class="type-card" id="tc-artisan" onclick="selectType('artisan')">
+            <div class="type-icon" style="background:#e8f2ec">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M4 18l4-4 8-8a2.8 2.8 0 10-4-4L4 10 2 18z" stroke="#1a6b4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="type-name">Artisan / Pro</div>
+            <div class="type-desc">Je propose mes services de rénovation</div>
+          </div>
+        </div>
+
+        <div style="font-size:12px;color:var(--red);margin-bottom:14px;display:none" id="type-err">
+          Veuillez sélectionner un profil.
+        </div>
+
+        <div class="divider"><span>ou continuer avec</span></div>
+
+        <button class="social-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16">
+            <path d="M15.4 8.2c0-.5 0-1-.1-1.5H8v2.8h4.2a3.6 3.6 0 01-1.6 2.4v2h2.5c1.5-1.4 2.3-3.4 2.3-5.7z" fill="#4285F4"/>
+            <path d="M8 16c2.2 0 4-.7 5.3-2L10.8 12a5 5 0 01-2.8.8 5 5 0 01-4.7-3.4H.9v2A8 8 0 008 16z" fill="#34A853"/>
+            <path d="M3.3 9.4A5 5 0 013 8c0-.5.1-1 .2-1.4v-2H.9A8 8 0 000 8c0 1.3.3 2.5.9 3.6l2.4-2.2z" fill="#FBBC05"/>
+            <path d="M8 3.2c1.2 0 2.3.4 3.2 1.2l2.4-2.4A8 8 0 00.9 4.6l2.4 2A5 5 0 018 3.2z" fill="#EA4335"/>
+          </svg>
+          Continuer avec Google
+        </button>
+
+        <button class="btn-submit" onclick="goStep2()">Continuer →</button>
+        <div class="login-link">Déjà un compte ? <a href="#">Se connecter</a></div>
+      </div>
+
+      <!-- ── STEP 2 : Informations ── -->
+      <div id="step2" class="hidden">
+        <div class="form-title" id="s2-title">Vos informations</div>
+        <div class="form-sub" id="s2-sub">Renseignez vos coordonnées</div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Prénom <span class="req">*</span></label>
+            <input type="text" id="f-prenom" placeholder="Jean">
+            <div class="err-msg" id="e-prenom">Champ requis</div>
+          </div>
+          <div class="field-group">
+            <label>Nom <span class="req">*</span></label>
+            <input type="text" id="f-nom" placeholder="Dupont">
+            <div class="err-msg" id="e-nom">Champ requis</div>
+          </div>
+        </div>
+
+        <!-- Entreprise only -->
+        <div class="field-group" id="f-company-wrap" style="display:none">
+          <label>Raison sociale <span class="req">*</span></label>
+          <input type="text" id="f-company" placeholder="SARL Dupont Rénovation">
+          <div class="err-msg" id="e-company">Champ requis</div>
+        </div>
+
+        <!-- Entreprise + Artisan -->
+        <div class="field-group" id="f-siret-wrap" style="display:none">
+          <label>SIRET <span class="req">*</span></label>
+          <input type="text" id="f-siret" placeholder="12345678901234" maxlength="14">
+          <div class="err-msg" id="e-siret">SIRET invalide (14 chiffres)</div>
+        </div>
+
+        <!-- Artisan only -->
+        <div class="field-group" id="f-metier-wrap" style="display:none">
+          <label>Métier principal <span class="req">*</span></label>
+          <select id="f-metier">
+            <option value="">Sélectionner...</option>
+            <option>Carrelage & sol</option>
+            <option>Peinture & enduits</option>
+            <option>Plomberie</option>
+            <option>Électricité</option>
+            <option>Maçonnerie</option>
+            <option>Menuiserie</option>
+            <option>Multi-services</option>
+          </select>
+          <div class="err-msg" id="e-metier">Champ requis</div>
+        </div>
+
+        <div class="field-group">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="f-email" placeholder="jean.dupont@email.com">
+          <div class="err-msg" id="e-email">Email invalide</div>
+        </div>
+
+        <div class="field-group">
+          <label>Code postal <span class="req">*</span></label>
+          <input type="text" id="f-cp" placeholder="75011" maxlength="5">
+          <div class="err-msg" id="e-cp">Code postal invalide</div>
+        </div>
+
+        <div class="field-group">
+          <label>Mot de passe <span class="req">*</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="f-pw" placeholder="Minimum 8 caractères" oninput="checkPw(this.value)">
+            <button class="pw-toggle" onclick="togglePw()" type="button">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <ellipse cx="8" cy="8" rx="6" ry="4" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="8" cy="8" r="1.8" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </button>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          <div class="strength-label" id="strength-label">Entrez un mot de passe</div>
+          <div class="err-msg" id="e-pw">8 caractères minimum</div>
+        </div>
+
+        <button class="btn-back" onclick="goStep1()">← Retour</button>
+        <button class="btn-submit" onclick="goStep3()">Continuer →</button>
+      </div>
+
+      <!-- ── STEP 3 : Confirmation ── -->
+      <div id="step3" class="hidden">
+        <div class="form-title">Dernière étape</div>
+        <div class="form-sub">Confirmez vos préférences</div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="cg-cgu">
+          <label for="cg-cgu">
+            J'accepte les <a href="#">Conditions Générales d'Utilisation</a>
+            et la <a href="#">Politique de confidentialité</a>
+            <span class="req">*</span>
+          </label>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="cg-age">
+          <label for="cg-age">Je certifie avoir au moins 18 ans <span class="req">*</span></label>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="cg-news" checked>
+          <label for="cg-news">Recevoir les offres et nouveautés par email (optionnel)</label>
+        </div>
+
+        <!-- Artisan extras -->
+        <div id="artisan-extras" class="hidden">
+          <div class="field-group" style="margin-top:8px">
+            <label>Numéro d'assurance décennale</label>
+            <input type="text" id="f-assurance" placeholder="N° police d'assurance">
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="cg-rge">
+            <label for="cg-rge">Je suis certifié RGE (Reconnu Garant de l'Environnement)</label>
+          </div>
+        </div>
+
+        <div style="font-size:12px;color:var(--red);margin-bottom:12px;display:none" id="cgu-err">
+          Veuillez accepter les CGU et confirmer votre âge.
+        </div>
+
+        <button class="btn-back" onclick="goStep2()">← Retour</button>
+        <button class="btn-submit" onclick="submit()">Créer mon compte</button>
+        <div class="login-link">Déjà un compte ? <a href="#">Se connecter</a></div>
+      </div>
+
+      <!-- ── SUCCESS ── -->
+      <div id="step-success" class="hidden">
+        <div class="success-screen">
+          <div class="success-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M6 14l5 5 11-11" stroke="#1a6b4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="success-title" id="success-title">Bienvenue !</div>
+          <div class="success-sub" id="success-sub">
+            Votre compte a été créé. Un email de confirmation vous a été envoyé.
+          </div>
+          <div class="next-steps">
+            <div class="ns-title">Prochaines étapes</div>
+            <div id="ns-items"></div>
+          </div>
+          <button class="btn-submit">Accéder à mon espace →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentType = null;
+
+  const nextStepsMap = {
+    particulier: ["Confirmez votre email","Déposez votre premier appel d'offre","Recevez des devis en 24h"],
+    entreprise:  ["Confirmez votre email","Renseignez vos informations fiscales (TVA)","Déposez votre premier appel d'offre"],
+    artisan:     ["Confirmez votre email","Complétez votre profil et ajoutez des photos","Recevez vos premières demandes de devis"]
+  };
+
+  function selectType(t) {
+    currentType = t;
+    ['particulier','entreprise','artisan'].forEach(x => {
+      document.getElementById('tc-'+x).classList.toggle('selected', x === t);
+    });
+    document.getElementById('type-err').style.display = 'none';
+  }
+
+  function goStep2() {
+    if (!currentType) { document.getElementById('type-err').style.display = 'block'; return; }
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+    document.getElementById('s2-title').textContent =
+      currentType === 'artisan' ? 'Votre profil pro' :
+      currentType === 'entreprise' ? 'Votre entreprise' : 'Vos informations';
+    document.getElementById('s2-sub').textContent =
+      currentType === 'artisan' ? 'Renseignez vos infos professionnelles' :
+      currentType === 'entreprise' ? 'Informations de votre société' : 'Renseignez vos coordonnées';
+    document.getElementById('f-company-wrap').style.display = currentType === 'entreprise' ? 'block' : 'none';
+    document.getElementById('f-siret-wrap').style.display = (currentType === 'entreprise' || currentType === 'artisan') ? 'block' : 'none';
+    document.getElementById('f-metier-wrap').style.display = currentType === 'artisan' ? 'block' : 'none';
+    setStep(1);
+  }
+
+  function goStep1() {
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step1').classList.remove('hidden');
+    setStep(0);
+  }
+
+  function goStep3() {
+    let ok = true;
+    const validations = [
+      ['f-prenom','e-prenom', v => v.length > 0],
+      ['f-nom',   'e-nom',    v => v.length > 0],
+      ['f-email', 'e-email',  v => /^[^@]+@[^@]+\.[^@]+$/.test(v)],
+      ['f-cp',    'e-cp',     v => /^\d{5}$/.test(v)],
+      ['f-pw',    'e-pw',     v => v.length >= 8],
+    ];
+    if (currentType === 'entreprise' || currentType === 'artisan')
+      validations.push(['f-siret','e-siret', v => /^\d{14}$/.test(v)]);
+    if (currentType === 'entreprise')
+      validations.push(['f-company','e-company', v => v.length > 0]);
+    if (currentType === 'artisan') {
+      const m = document.getElementById('f-metier');
+      if (!m.value) { document.getElementById('e-metier').classList.add('show'); m.classList.add('err'); ok = false; }
+      else           { document.getElementById('e-metier').classList.remove('show'); m.classList.remove('err'); }
+    }
+    validations.forEach(([fid, eid, fn]) => {
+      const el = document.getElementById(fid);
+      if (!el || el.closest('[style*="display: none"]')) return;
+      if (!fn(el.value)) { el.classList.add('err'); document.getElementById(eid).classList.add('show'); ok = false; }
+      else               { el.classList.remove('err'); document.getElementById(eid).classList.remove('show'); }
+    });
+    if (!ok) return;
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+    if (currentType === 'artisan') document.getElementById('artisan-extras').classList.remove('hidden');
+    setStep(2);
+  }
+
+  function submit() {
+    if (!document.getElementById('cg-cgu').checked || !document.getElementById('cg-age').checked) {
+      document.getElementById('cgu-err').style.display = 'block'; return;
+    }
+    document.getElementById('cgu-err').style.display = 'none';
+    document.getElementById('step3').classList.add('hidden');
+    document.getElementById('step-success').classList.remove('hidden');
+    const prenom = document.getElementById('f-prenom').value || '';
+    document.getElementById('success-title').textContent = 'Bienvenue' + (prenom ? ' ' + prenom : '') + ' !';
+    const subs = {
+      particulier: "Votre compte particulier est prêt. Déposez votre premier appel d'offre dès maintenant.",
+      entreprise:  "Votre compte entreprise est créé. Renseignez vos infos fiscales pour récupérer la TVA.",
+      artisan:     "Votre profil artisan est en cours de vérification. Vous recevrez un email sous 24h."
+    };
+    document.getElementById('success-sub').textContent = subs[currentType];
+    document.getElementById('ns-items').innerHTML = nextStepsMap[currentType]
+      .map((s,i) => `<div class="ns-item"><div class="ns-num">${i+1}</div>${s}</div>`).join('');
+    document.querySelectorAll('.step-dot').forEach(d => d.classList.add('done'));
+  }
+
+  function setStep(n) {
+    [0,1,2].forEach(i => {
+      const d = document.getElementById('sd'+i);
+      d.classList.toggle('active', i === n);
+      d.classList.toggle('done',   i < n);
+    });
+    document.getElementById('step-lbl').textContent = `Étape ${n+1} sur 3`;
+  }
+
+  function checkPw(v) {
+    let score = 0;
+    if (v.length >= 8) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const fills  = ['0%','30%','60%','85%','100%'];
+    const colors = ['','#dc2626','#d97706','#2563eb','#1a6b4a'];
+    const labels = ['Entrez un mot de passe','Très faible','Faible','Moyen','Fort'];
+    document.getElementById('strength-fill').style.width      = fills[score];
+    document.getElementById('strength-fill').style.background = colors[score];
+    document.getElementById('strength-label').textContent     = labels[score];
+    document.getElementById('strength-label').style.color     = colors[score] || 'var(--ink3)';
+  }
+
+  function togglePw() {
+    const inp = document.getElementById('f-pw');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
+</script>
+</body>
+</html>
